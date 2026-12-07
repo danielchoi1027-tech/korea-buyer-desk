@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<!--
+  Korea Buyer Desk — one-page landing (live v2)
+  No third-party services: the enquiry form composes the email in the visitor's own
+  mail app (mailto:) and offers a one-click copy of the same text.
+  Contact address: genieculture22@gmail.com
+  Sample PDFs: ./samples/*.pdf (same folder as this file)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea Buyer Desk — on-the-ground sourcing in Korea</title>
+<meta name="description" content="On-the-ground sourcing, supplier verification and factory visits in Korea — with English reports you can act on. Based in Gwangju, working nationwide.">
+<link rel="canonical" href="https://danielchoi1027-tech.github.io/korea-buyer-desk/">
+<meta property="og:title" content="Korea Buyer Desk — on-the-ground sourcing in Korea">
+<meta property="og:description" content="Supplier verification, factory visits and English reports you can act on. Based in Gwangju, working nationwide.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://danielchoi1027-tech.github.io/korea-buyer-desk/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2310202E'/><text x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23ffffff' text-anchor='middle'>K</text></svg>">
+<style>
+  :root{
+    --ink:#10202E; --ink-2:#33475B; --muted:#6B7A88;
+    --accent:#A9703C; --accent-2:#8A5A2E;
+    --paper:#FAF8F4; --card:#FFFFFF; --line:#E4DED4; --tint:#F1ECE3;
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",Times,serif;font-weight:400;letter-spacing:-.01em}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .btn{display:inline-block;padding:13px 22px;border-radius:2px;text-decoration:none;font-size:15px;
+    border:1px solid var(--ink);transition:.15s ease}
+  .btn-solid{background:var(--ink);color:#fff}
+  .btn-solid:hover{background:#1B3247}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--tint)}
+  .btn-accent{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-accent:hover{background:var(--accent-2)}
+
+  header{position:sticky;top:0;z-index:20;background:var(--paper);
+    border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:Georgia,serif;font-size:18px;letter-spacing:.01em}
+  .brand b{color:var(--accent);font-weight:400}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{font-size:14px;text-decoration:none;color:var(--ink-2)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav .btn{padding:9px 16px;font-size:13px}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  .hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(36px,4.6vw,56px);line-height:1.07;margin:14px 0 20px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.lead{font-size:18px;color:var(--ink-2);max-width:44ch;margin:0 0 28px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .micro{margin-top:18px;font-size:13px;color:var(--muted)}
+  .micro span{margin-right:16px;white-space:nowrap}
+  @media(max-width:640px){.micro span{display:block;white-space:normal;margin:0 0 6px}}
+
+  .report-card{background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(16,32,46,.45);
+    padding:22px 22px 18px;transform:rotate(-1.2deg)}
+  .report-card .rc-top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+  .report-card h3{font-size:19px;margin:0 0 4px;line-height:1.25}
+  .report-card .sub{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .rc-row{display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px dotted var(--line)}
+  .rc-row span:last-child{color:var(--muted)}
+  .rc-tag{display:inline-block;margin-top:14px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent);border:1px solid var(--accent);padding:4px 8px}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px}.report-card{transform:none}}
+
+  section{padding:64px 0}
+  .sec-head{max-width:58ch;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:10px 0 12px}
+  .sec-head p{color:var(--ink-2);margin:0}
+  .alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:900px){.cols3,.cols4{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.cols2,.cols3,.cols4{grid-template-columns:1fr}}
+
+  .point{border-top:2px solid var(--ink);padding-top:16px}
+  .point h3{font-size:18px;margin:0 0 6px}
+  .point p{margin:0;color:var(--ink-2);font-size:15px}
+
+  .price{background:var(--card);border:1px solid var(--line);padding:24px 22px;display:flex;flex-direction:column;height:100%}
+  .price.feature{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+  .price .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .price h3{font-size:18px;margin:0 0 4px}
+  .price .amount{font-family:Georgia,serif;font-size:30px;margin:10px 0 2px}
+  .price .per{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .price ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+  .price li{margin-bottom:7px}
+  .price .foot{margin-top:auto;padding-top:16px;font-size:13px;color:var(--muted)}
+
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .step{border-top:1px solid var(--line);padding-top:14px}
+  .step:before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:Georgia,serif;
+    font-size:13px;color:var(--accent);display:block;margin-bottom:6px}
+  .step h3{font-size:16px;margin:0 0 4px}
+  .step p{margin:0;font-size:14px;color:var(--ink-2)}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+  .sample{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);background:var(--card);padding:20px}
+  .sample .num{font-family:Georgia,serif;font-size:26px;color:var(--accent);line-height:1}
+  .sample h3{font-size:16px;margin:0 0 4px}
+  .sample p{font-size:14px;color:var(--ink-2);margin:0 0 10px}
+  .sample a{font-size:13px;color:var(--ink);text-underline-offset:3px}
+
+  .quote{border-left:3px solid var(--accent);padding:6px 0 6px 22px;max-width:60ch}
+  .quote p{font-family:Georgia,serif;font-size:22px;line-height:1.45;margin:0 0 10px}
+  .quote span{font-size:13px;color:var(--muted)}
+
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";float:right;color:var(--accent);font-weight:400}
+  details[open] summary:after{content:"–"}
+  details p{color:var(--ink-2);font-size:15px;margin:10px 0 0}
+
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+  @media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+  form{background:var(--card);border:1px solid var(--line);padding:26px}
+  label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);background:#fff;
+    font:inherit;font-size:15px;color:var(--ink);border-radius:2px}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(169,112,60,.35);border-color:var(--accent)}
+  textarea{min-height:96px;resize:vertical}
+  form .btn{width:100%;margin-top:20px;text-align:center;cursor:pointer}
+  .form-note{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+  .form-note a{color:var(--accent-2)}
+  .form-actions{display:grid;gap:10px;margin-top:20px}
+  .form-actions .btn{width:100%;margin-top:0;text-align:center;cursor:pointer}
+  #form-status{margin:14px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);text-align:center}
+  #form-status.ok{color:#2F6B4F}
+  #form-status.err{color:#9B3B2E}
+  .side-card{border:1px solid var(--line);padding:24px;background:var(--tint)}
+  .side-card h3{font-size:17px;margin:0 0 8px}
+  .side-card ol{margin:0 0 18px;padding-left:18px;font-size:14px;color:var(--ink-2)}
+  .side-card li{margin-bottom:8px}
+  .notincluded{background:var(--ink);color:#E8EDF2}
+  .notincluded h2{color:#fff}
+  .notincluded p{color:#B9C6D2}
+  .notincluded ul{columns:2;column-gap:40px;padding-left:18px;font-size:14.5px;color:#D7E0E8;margin:0}
+  .notincluded li{margin-bottom:8px;break-inside:avoid}
+  @media(max-width:700px){.notincluded ul{columns:1}}
+
+  footer{padding:36px 0;font-size:13px;color:var(--muted)}
+  .foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+  .foot-grid a{text-decoration:none;color:var(--ink-2)}
+  .draft{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:#96A2AE}
+  .skip{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">Korea <b>Buyer</b> Desk</div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#samples">Sample reports</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-solid" href="#contact">Start a project</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Sourcing · Verification · Factory visits</div>
+        <h1>Seoul agents email.<br><em>I show up.</em></h1>
+        <p class="lead">On-the-ground sourcing, supplier verification and factory visits in Korea — with English reports you can act on. Based in Gwangju, working nationwide.</p>
+        <div class="cta-row">
+          <a class="btn btn-accent" href="#samples">See a sample report</a>
+          <a class="btn btn-ghost" href="mailto:genieculture22@gmail.com?subject=20-minute%20call%20%E2%80%94%20Korea%20Buyer%20Desk&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20book%2020%20minutes.%0A%0AProduct%3A%0AVolume%20%2F%20target%20price%3A%0ADestination%20market%3A%0A%0ABest%20time%20for%20me%20%28Korea%20time%2C%20UTC%2B9%29%3A%0A%0AThanks%2C">Book a 20-min call</a>
+        </div>
+        <div class="micro">
+          <span>300+ interpretation engagements</span>
+          <span>No commission from suppliers</span>
+        </div>
+      </div>
+
+      <aside class="report-card" aria-label="Sample supplier report">
+        <div class="rc-top"><span>Supplier screening</span><span>Jeonnam · 5 makers</span></div>
+        <h3>Jang, sea salt &amp; local food</h3>
+        <div class="sub">Desk research · 7 December 2026</div>
+        <div class="rc-row"><span>Maeil Foods</span><span>HACCP · FSSC 22000</span></div>
+        <div class="rc-row"><span>Goryeo Traditional Food</span><span>HACCP · organic</span></div>
+        <div class="rc-row"><span>Jangheung Foods</span><span>US export since 2016</span></div>
+        <div class="rc-row"><span>Mahatab</span><span>FDA inspection · ISO 9001</span></div>
+        <div class="rc-row"><span>Shinan Salt</span><span>FDA registration</span></div>
+        <div class="rc-tag">Unverified figures marked</div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">The gap</div>
+        <h2>Korean factories rarely answer an email from a stranger.</h2>
+        <p>Not because they don’t want the order. Because the person who answers the phone is not the person who reads English, and the website was last updated in 2019.</p>
+      </div>
+      <div class="cols3">
+        <div class="point">
+          <h3>The quote never comes</h3>
+          <p>You send a clear brief. Three weeks later there is no reply, or a price with no MOQ, no lead time and no specification.</p>
+        </div>
+        <div class="point">
+          <h3>You can’t tell the maker from the middleman</h3>
+          <p>Trading companies present themselves as manufacturers. The difference shows up in your unit cost — and in who controls quality.</p>
+        </div>
+        <div class="point">
+          <h3>Nobody is in the room</h3>
+          <p>Samples arrive, but nobody has seen the line, met the manager, or asked the question you would ask at the factory gate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Services</div>
+        <h2>Four ways to work together.</h2>
+        <p>Start with a shortlist. Move to quotes and samples. Come to Korea and I’ll be in the room. Or keep a desk on retainer.</p>
+      </div>
+      <div class="cols4">
+        <div class="price">
+          <div class="tag">Entry</div>
+          <h3>Supplier Shortlist</h3>
+          <div class="amount">$190</div>
+          <div class="per">7 business days</div>
+          <ul>
+            <li>5 suppliers that fit your brief</li>
+            <li>Public-record verification</li>
+            <li>Comparison table</li>
+            <li>Two recommended</li>
+          </ul>
+          <div class="foot">Best first step</div>
+        </div>
+        <div class="price feature">
+          <div class="tag">Most chosen</div>
+          <h3>Sample &amp; Quote</h3>
+          <div class="amount">$390</div>
+          <div class="per">14 days</div>
+          <ul>
+            <li>3–5 written quotes</li>
+            <li>MOQ, unit price, lead time</li>
+            <li>One sample round collected</li>
+            <li>Negotiation points</li>
+          </ul>
+          <div class="foot">Third-party costs at cost</div>
+        </div>
+        <div class="price">
+          <div class="tag">In person</div>
+          <h3>Onsite Escort</h3>
+          <div class="amount">$450<span style="font-size:15px">/day</span></div>
+          <div class="per">Gwangju · Jeonnam · Jeonbuk</div>
+          <ul>
+            <li>Factory visit with you or for you</li>
+            <li>On-site interpretation</li>
+            <li>Photos and video</li>
+            <li>Written visit report</li>
+          </ul>
+          <div class="foot">Seoul/Gyeonggi $550 + travel</div>
+        </div>
+        <div class="price">
+          <div class="tag">Ongoing</div>
+          <h3>Sourcing Desk</h3>
+          <div class="amount">$900<span style="font-size:15px">/mo</span></div>
+          <div class="per">monthly retainer</div>
+          <ul>
+            <li>Email and call handling</li>
+            <li>One monthly report</li>
+            <li>Two new suppliers a month</li>
+            <li>Priority scheduling</li>
+          </ul>
+          <div class="foot">Cancel with 30 days’ notice</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">How it works</div>
+        <h2>You brief. I go. You get a document.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Brief</h3><p>A 20-minute call or a written brief: product, target price, volume, market, certification needs.</p></div>
+        <div class="step"><h3>Screen</h3><p>I shortlist real manufacturers from public records, then call them in Korean to confirm they are the maker and will quote.</p></div>
+        <div class="step"><h3>Verify</h3><p>Documents, certification scope, export history. Where it matters, I go and look at the line.</p></div>
+        <div class="step"><h3>Report</h3><p>A written English comparison: who fits, what they said, what is still unconfirmed, and what to ask next.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="samples" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Work samples</div>
+        <h2>This is what you receive.</h2>
+        <p>Two real reports, written from public sources. Neither supplier has been contacted — which is exactly the point: this is the desk research you get before anyone picks up the phone.</p>
+      </div>
+      <div class="cols2">
+        <div class="sample">
+          <div class="num">01</div>
+          <div>
+            <h3>Jeonnam jang, sea salt &amp; local food — 5 makers</h3>
+            <p>Certification matrix, export evidence, and one supplier screened out because of a US import ban.</p>
+            <a href="samples/sample-1-jeonnam-kfood-sourcing.pdf">Open the PDF →</a>
+          </div>
+        </div>
+        <div class="sample">
+          <div class="num">02</div>
+          <div>
+            <h3>K-beauty OEM/ODM shortlist — 3 manufacturers</h3>
+            <p>MOQ from 1,000 to 3,000 units, certifications, lead times, and how to choose by order size.</p>
+            <a href="samples/sample-2-kbeauty-oem-shortlist.pdf">Open the PDF →</a>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:28px" class="quote">
+        <p>“Seoul agents email. I show up.”</p>
+        <span>That is the whole product. Everything else is documentation.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Questions</div>
+        <h2>Before you write.</h2>
+      </div>
+      <details open>
+        <summary>Do you take a commission from suppliers?</summary>
+        <p>No. My fee comes from you only. That is the only way a shortlist stays honest, and it is why I can tell you when a supplier is wrong for you.</p>
+      </details>
+      <details>
+        <summary>Can you handle shipping and customs?</summary>
+        <p>I coordinate with the supplier and your forwarder. The import declaration must be filed by a licensed customs broker in your country, so I do not file it and I do not give duty or HS-code advice.</p>
+      </details>
+      <details>
+        <summary>What if the supplier doesn’t reply?</summary>
+        <p>You get a report of exactly what happened, with dates and names. A non-reply is information — often the most useful information in the file.</p>
+      </details>
+      <details>
+        <summary>Do you work outside Gwangju?</summary>
+        <p>Yes. Gwangju and Jeonnam are my base and the cheapest day rate. Seoul, Gyeonggi and other regions are quoted with travel at cost.</p>
+      </details>
+      <details>
+        <summary>Can you help with a visa, a clinic or an apartment?</summary>
+        <p>No. Those need a licensed professional in Korea, and I am not one. See “Not included” below.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="eyebrow">Start</div>
+        <h2 style="font-size:clamp(26px,3.4vw,36px);margin:10px 0 10px">Tell me what you’re trying to source.</h2>
+        <p style="color:var(--ink-2);margin:0 0 22px">One paragraph is enough. I reply within one business day, Korea time.</p>
+        <form id="enquiry-form" novalidate>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <label for="company">Company</label>
+          <input id="company" name="company" type="text" autocomplete="organization">
+          <label for="category">What are you sourcing?</label>
+          <select id="category" name="category">
+            <option>Food &amp; beverage</option>
+            <option>Beauty &amp; personal care</option>
+            <option>Packaging</option>
+            <option>Lifestyle &amp; goods</option>
+            <option>Not sure yet</option>
+          </select>
+          <label for="message">Brief</label>
+          <textarea id="message" name="message" placeholder="Product, target price, volume, destination market."></textarea>
+          <div class="form-actions">
+            <button class="btn btn-accent" type="submit">Send enquiry</button>
+            <button class="btn btn-ghost" type="button" id="copy-brief">Copy the brief instead</button>
+          </div>
+          <p id="form-status" role="status">“Send enquiry” opens your own email app with this filled in — nothing is sent from this page. To write directly: <a href="mailto:genieculture22@gmail.com?subject=Sourcing%20brief%20%E2%80%94%20Korea%20Buyer%20Desk">genieculture22@gmail.com</a></p>
+        </form>
+      </div>
+      <div>
+        <div class="side-card">
+          <h3>What happens next</h3>
+          <ol>
+            <li>I reply within one business day with two or three questions.</li>
+            <li>We agree scope and a fixed fee in writing.</li>
+            <li>A deposit is invoiced once scope is fixed; work starts the same week.</li>
+            <li>The report arrives as a PDF, with the working notes behind it.</li>
+          </ol>
+          <a class="btn btn-solid" href="mailto:genieculture22@gmail.com?subject=20-minute%20call%20%E2%80%94%20Korea%20Buyer%20Desk&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20book%2020%20minutes.%0A%0AProduct%3A%0AVolume%20%2F%20target%20price%3A%0ADestination%20market%3A%0A%0ABest%20time%20for%20me%20%28Korea%20time%2C%20UTC%2B9%29%3A%0A%0AThanks%2C" style="width:100%;text-align:center">Book a 20-min call</a>
+          <p class="form-note" style="text-align:left;margin-top:12px">Opens your email app with a short template. Two or three slots, Korea time (UTC+9), and I confirm within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="notincluded">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" style="color:#D6A16C">Not included</div>
+        <h2>What I don’t do — on purpose.</h2>
+        <p>These services need a licence in Korea. I work alongside licensed professionals; I don’t replace them, and I don’t take a referral fee from them.</p>
+      </div>
+      <ul>
+        <li>Customs brokerage, import declaration or duty calculation</li>
+        <li>Legal advice, contract drafting or review</li>
+        <li>Visa, immigration or residence filing</li>
+        <li>Real-estate brokerage or lease negotiation</li>
+        <li>Medical facilitation or clinic appointment booking</li>
+        <li>Payment, escrow or guarantee of supplier performance</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="font-size:16px">Korea <b>Buyer</b> Desk</div>
+        <div style="margin-top:6px">Gwangju, Republic of Korea · working nationwide</div>
+      </div>
+      <div>
+        <a href="#services">Services</a> · <a href="#samples">Samples</a> · <a href="#faq">FAQ</a> · <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="draft"><a href="mailto:genieculture22@gmail.com">genieculture22@gmail.com</a> · Fees in USD; third-party costs (samples, shipping, travel) are billed at cost with receipts. Sample reports are desk research from public sources.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form = document.getElementById('enquiry-form');
+  var status = document.getElementById('form-status');
+  var TO = 'genieculture22@gmail.com';
+
+  function value(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function setStatus(text, cls){ status.className = cls || ''; status.textContent = text; }
+
+  function brief(){
+    return [
+      'Hi,',
+      '',
+      'Name: ' + (value('name') || '—'),
+      'Company: ' + (value('company') || '—'),
+      'Email: ' + (value('email') || '—'),
+      'Category: ' + value('category'),
+      '',
+      'Brief:',
+      (value('message') || '—'),
+      '',
+      'Sent from the Korea Buyer Desk website.'
+    ].join('\n');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!value('name') || !value('email')) {
+      setStatus('Please add your name and email, so I can reply.', 'err');
+      document.getElementById(!value('name') ? 'name' : 'email').focus();
+      return;
+    }
+    if (value('email').indexOf('@') < 1 || value('email').indexOf('.', value('email').indexOf('@')) < 0) {
+      setStatus('That email address looks incomplete.', 'err');
+      document.getElementById('email').focus();
+      return;
+    }
+    var subject = 'Sourcing brief — ' + (value('company') || value('name'));
+    window.location.href = 'mailto:' + TO +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(brief());
+    setStatus('Your email app should open with the brief filled in. If it does not, press “Copy the brief instead” and paste it into an email to ' + TO + '.', 'ok');
+  });
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.getElementById('copy-brief').addEventListener('click', function(){
+    var text = 'To: ' + TO + '\nSubject: Sourcing brief — ' +
+      (value('company') || value('name') || 'Korea Buyer Desk') + '\n\n' + brief();
+    function done(ok){
+      setStatus(ok
+        ? 'Copied. Paste it into an email to ' + TO + ' — the address is on the first line.'
+        : 'Copy did not work in this browser. Please write to ' + TO + ' directly.', ok ? 'ok' : 'err');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  });
+})();
+</script>
+</body>
+</html>
